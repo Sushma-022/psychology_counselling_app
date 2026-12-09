@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Psychology Counselling Application</title>
+<style>
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #a8edea, #fed6e3);
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    h2 {
+        color: #333;
+        margin-bottom: 30px;
+    }
+
+    a {
+        display: block;
+        width: 260px;
+        margin: 10px 0;
+        padding: 12px;
+        text-decoration: none;
+        background: #6c63ff;
+        color: white;
+        border-radius: 8px;
+        font-size: 15px;
+        transition: background 0.3s;
+    }
+
+    a:hover {
+        background: #574fd6;
+    }
+</style>
+
+</head>
+<body>
+    <h2>Welcome to Psychology Counselling Application</h2>
+
+    <!-- 🔥 REMOVE these old links -->
+    <!-- <a href="/student/register">Student Registration</a> -->
+    <!-- <a href="/login">Admin / JP Login</a> -->
+
+    <!-- ✅ ADD these beautiful Admin/JP login buttons -->
+    <div style="max-width: 600px; margin: 0 auto;">
+        <a href="/login?role=admin" 
+           style="
+               display: inline-block;
+               width: 280px;
+               margin: 15px;
+               padding: 18px;
+               background: linear-gradient(135deg, #6c63ff, #5a4fc4);
+               color: white;
+               text-decoration: none;
+               border-radius: 12px;
+               font-size: 16px;
+               font-weight: 600;
+               box-shadow: 0 8px 25px rgba(108, 99, 255, 0.3);
+               transition: all 0.3s ease;
+           "
+           onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 35px rgba(108, 99, 255, 0.4)'"
+           onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 25px rgba(108, 99, 255, 0.3)'">
+            👑 Admin Login
+        </a>
+
+        <a href="/login?role=jp" 
+           style="
+               display: inline-block;
+               width: 280px;
+               margin: 15px;
+               padding: 18px;
+               background: linear-gradient(135deg, #10b981, #059669);
+               color: white;
+               text-decoration: none;
+               border-radius: 12px;
+               font-size: 16px;
+               font-weight: 600;
+               box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+               transition: all 0.3s ease;
+           "
+           onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 35px rgba(16, 185, 129, 0.4)'"
+           onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 25px rgba(16, 185, 129, 0.3)'">
+            🧠 Junior Psychologist Login
+        </a>
+    </div>
+
+    <p style="margin-top: 40px; color: #666; font-size: 14px;">
+        Please login as Admin or Junior Psychologist to access the system
+    </p>
+</body>
+</html>

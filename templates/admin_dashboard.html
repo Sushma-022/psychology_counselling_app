@@ -1,0 +1,43 @@
+<body>
+    <h2>Admin Dashboard</h2>
+
+    <!-- New: Add Student button -->
+    <div style="text-align: center; margin-bottom: 20px;">
+        <a href="/admin/student/register" style="
+            display:inline-block;
+            text-decoration:none;
+            color:white;
+            background:#10b981;
+            padding:8px 15px;
+            border-radius:5px;
+            font-size:14px;
+        ">
+            + Add New Student
+        </a>
+    </div>
+
+    <h3>Unassigned Students</h3>
+
+    {% for s in students %}
+    <form action="/assign_jp" method="post">
+        <p>
+            Student ID: {{ s.student_id }} <br>
+            Student Name: {{ s.student_name }}
+        </p>
+
+        <input type="hidden" name="student_id" value="{{ s.student_id }}">
+
+        Assign JP:
+        <select name="jp_id">
+            {% for jp in jps %}
+                <option value="{{ jp.id }}">{{ jp.username }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Assign</button>
+    </form>
+    <hr>
+    {% endfor %}
+
+    <a href="/logout">Logout</a>
+</body>

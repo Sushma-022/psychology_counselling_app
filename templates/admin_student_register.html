@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student (Admin)</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            margin: 0;
+            padding: 40px 0;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        form {
+            background: #ffffff;
+            padding: 30px;
+            width: 420px;
+            margin: 0 auto;
+            border-radius: 10px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #6c63ff;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background: #6c63ff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #574fd6;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #6c63ff;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Add New Student</h2>
+
+    <form action="/admin/add_student" method="post">
+        <label>Student Name:</label>
+        <input type="text" name="student_name" required>
+
+        <label>Age:</label>
+        <input type="number" name="age" min="1" required>
+
+        <label>Gender:</label>
+        <input type="text" name="gender" required>
+
+        <button type="submit">Save Student</button>
+    </form>
+
+    <a href="/admin_dashboard" class="back-link">← Back to Admin Dashboard</a>
+</body>
+</html>

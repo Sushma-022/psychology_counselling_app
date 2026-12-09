@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Details</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f7fb;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2c2c2c;
+        }
+
+        h3 {
+            margin-top: 25px;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 5px solid #6c63ff;
+            color: #444;
+        }
+
+        .info-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-grid > div {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .no-data {
+            color: #6b7280;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Issues & Sessions Styling */
+        .issues-container {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .issue-item {
+            background: #f8fafc;
+            border-left: 4px solid #6c63ff;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .issue-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .issue-meta {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .session-item {
+            background: #f1f5f9;
+            border-left: 4px solid #10b981;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .status-ongoing { background: #f59e0b; }
+        .status-completed { background: #10b981; }
+        .status-pending { background: #6b7280; }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            background: #6c63ff;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #574fd6;
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: #10b981;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .sessions-empty {
+            font-size: 12px;
+            color: #6b7280;
+            font-style: italic;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Student Details</h2>
+
+    <div class="section-grid">
+        <div>
+            <h3>Basic Information</h3>
+            <div class="info-card">
+                <strong>ID:</strong> {{ student.student_id }}<br>
+                <strong>Name:</strong> {{ student.student_name }}<br>
+                <strong>Age:</strong> {{ student.age }}<br>
+                <strong>Gender:</strong> {{ student.gender }}
+            </div>
+        </div>
+
+        <div>
+            {% if background %}
+                <h3>Family Background</h3>
+                <div class="info-card">
+                    <strong>Parent:</strong> {{ background.parent_name or 'N/A' }}<br>
+                    {% if background.guardian_name %}
+                        <strong>Guardian:</strong> {{ background.guardian_name }}<br>
+                    {% endif %}
+                    <strong>Occupation:</strong> {{ background.occupation or 'N/A' }}<br>
+                    <strong>Financial Status:</strong> {{ background.financial_status or 'N/A' }}<br>
+                    <strong>Siblings:</strong> {{ background.no_of_siblings or 'N/A' }}
+                </div>
+            {% else %}
+                <h3>Family Background</h3>
+                <div class="info-card no-data">No background details available</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="section-grid">
+        <div>
+            {% if history %}
+                <h3>Medical & Lifestyle</h3>
+                <div class="info-card">
+                    <strong>Medical History:</strong> {{ history.medical_history or 'N/A' }}<br>
+                    <strong>Type:</strong> {{ history.hosteller_dayscholar or 'N/A' }}<br>
+                    <strong>Screen Time:</strong> {{ history.screen_time or 'N/A' }}<br>
+                    <strong>Sleep Pattern:</strong> {{ history.sleep_pattern or 'N/A' }}<br>
+                    <strong>JP Observation:</strong> {{ history.jp_observation or 'N/A' }}
+                </div>
+            {% else %}
+                <h3>Medical & Lifestyle</h3>
+                <div class="info-card no-data">No history details available</div>
+            {% endif %}
+        </div>
+    </div>
+<!-- AFTER the section-grid divs, BEFORE Issues section -->
+<div style="text-align: center; margin: 40px 0; padding: 20px; background: #f8fafc; border-radius: 12px;">
+    <h3 style="color: #6c63ff; margin-bottom: 15px;">➕ Add Student Details</h3>
+    {% if not background %}
+        <a href="/student/background/{{ student.student_id }}" class="btn">📋 Add Family Background</a>
+    {% endif %}
+    {% if not history %}
+        <a href="/student/history/{{ student.student_id }}" class="btn">📋 Add Medical History</a>
+    {% endif %}
+    <a href="/student/issue/{{ student.student_id }}" class="btn btn-success">➕ Add New Issue</a>
+</div>
+
+    <!-- ISSUES + SESSIONS GROUPED -->
+    <div class="issues-container">
+        <h3>Issues & Counselling Sessions
+            {% if issues %}
+                <span style="color: #6c63ff; font-weight: 600;">({{ issues|length }})</span>
+            {% endif %}
+        </h3>
+
+        {% if issues %}
+            {% for issue in issues %}
+                <div class="issue-item">
+                    <div class="issue-header">
+                        <div>
+                            <strong>{{ issue.issue_name }}</strong><br>
+                            <span class="issue-meta">{{ issue.issue_type }}</span>
+                        </div>
+                        <div class="issue-meta" style="text-align: right;">
+                            Status:
+                            <span class="status-badge status-{{ issue.issue_status|lower|replace(' ', '-') }}">
+                                {{ issue.issue_status }}
+                            </span><br>
+                            Date: {{ issue.issue_date }}<br>
+                            Case ID: {{ issue.case_id }}
+                        </div>
+                    </div>
+
+                    {% if issue.issue_description %}
+                        <div style="font-size: 13px; margin-top: 8px;">
+                            <strong>Description:</strong> {{ issue.issue_description }}
+                        </div>
+                    {% endif %}
+
+                    <div style="margin-top: 10px;">
+                        <strong>Sessions:</strong>
+                        {% set has_session = false %}
+                        {% for session in sessions %}
+                            {% if session.issue_id == issue.issue_id %}
+                                {% set has_session = true %}
+                                <div class="session-item">
+                                    <strong>Session #{{ session.session_no }}</strong>
+                                    <span class="status-badge status-{{ session.counselling_status|lower|replace(' ', '-') }}">
+                                        {{ session.counselling_status }}
+                                    </span><br>
+                                    <strong>Analysis:</strong> {{ session.analysis or 'N/A' }}<br>
+                                    <strong>Remarks:</strong> {{ session.remarks or 'N/A' }}<br>
+                                    <strong>Date:</strong> {{ session.session_date or 'N/A' }}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if not has_session %}
+                            <div class="sessions-empty">
+                                No sessions recorded for this issue yet.
+                                <a href="/counselling/session/{{ issue.issue_id }}" class="btn btn-success" style="padding: 4px 10px; font-size: 11px; margin-top: 4px;">
+                                    + Add Session
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-data">
+                No issues reported yet.
+                <a href="/student/issue/{{ student.student_id }}" class="btn btn-success" style="padding: 6px 12px; font-size: 12px; display: inline;">
+                    Add Issue
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+    <div style="text-align: center;">
+        <a href="/jp_dashboard" class="btn">← Back to Dashboard</a>
+        <a href="/jp/student/{{ student.student_id }}" class="btn">Refresh</a>
+    </div>
+</body>
+</html>

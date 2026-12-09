@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Background</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            margin: 0;
+            padding: 40px 0;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        form {
+            background: #ffffff;
+            padding: 30px;
+            width: 420px;
+            margin: 0 auto;
+            border-radius: 10px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #6c63ff;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background: #6c63ff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #574fd6;
+        }
+    </style>
+</head>
+<body>
+    <h2>Student Background Details - {{ student.student_name }}</h2>
+
+    <form action="/add_student_background" method="post">
+        <input type="hidden" name="student_id" value="{{ student_id }}">
+
+        <label>Parent Name:</label>
+        <input type="text" name="parent_name" required>
+
+        <label>Occupation:</label>
+        <input type="text" name="occupation" required>
+
+        <label>Financial Status:</label>
+        <input type="text" name="financial_status" required>
+
+        <label>No. of Siblings:</label>
+        <input type="number" name="no_of_siblings" min="0">
+
+        <button type="submit">Next → History</button>
+    </form>
+
+    <a href="/jp_dashboard">← Back to Dashboard</a>
+</body>
+</html>

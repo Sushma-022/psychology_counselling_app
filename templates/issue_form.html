@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Issue Module</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2f3, #dfe9f3);
+            margin: 0;
+            padding: 40px 0;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        form {
+            background: #ffffff;
+            padding: 30px;
+            width: 460px;
+            margin: 0 auto;
+            border-radius: 10px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #6c63ff;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background: #6c63ff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #574fd6;
+        }
+    </style>
+</head>
+<body>
+    <h2>Issue Details</h2>
+
+    <form action="/add_issue_module" method="post">
+        <!-- If your route passes student_id only, keep student_id.
+             If it passes student object, use student.student_id -->
+        <input type="hidden" name="student_id" value="{{ student_id }}">
+
+        <label>Issue Name:</label>
+        <input type="text" name="issue_name" required>
+
+        <label>Issue Type:</label>
+        <input type="text" name="issue_type" required>
+
+        <label>Issue Status:</label>
+        <input type="text" name="issue_status" required>
+
+        <label>Issue Date:</label>
+        <input type="date" name="issue_date" required>
+
+        <!-- Case ID is generated in backend; no input field -->
+
+        <label>Issue Description:</label>
+        <textarea name="issue_description"></textarea>
+
+        <button type="submit">Next</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Counselling Session</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #f3f4f7, #e0eafc);
+            margin: 0;
+            padding: 40px 0;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        form {
+            background: #ffffff;
+            padding: 30px;
+            width: 450px;
+            margin: 0 auto;
+            border-radius: 10px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #6c63ff;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background: #6c63ff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #574fd6;
+        }
+    </style>
+</head>
+<body>
+    <h2>Counselling Session</h2>
+
+    <form action="/add_counselling_session" method="post">
+        <!-- issue_id comes from the URL /counselling/session/<issue_id> -->
+        <input type="hidden" name="issue_id" value="{{ issue_id }}">
+
+        <label>Session No:</label>
+        <input type="number" name="session_no" required>
+
+        <label>Counselling Status:</label>
+        <input type="text" name="counselling_status" required>
+
+        <label>Analysis:</label>
+        <input type="text" name="analysis">
+
+        <label>Remarks:</label>
+        <input type="text" name="remarks">
+
+        <label>Session Date:</label>
+        <input type="date" name="session_date" required>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
